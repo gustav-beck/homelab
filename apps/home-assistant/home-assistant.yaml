@@ -1,0 +1,47 @@
+# Home Assistant core. Configuration, automations and the history database
+# live in /config on the ha-config volume.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: home-assistant
+  namespace: home-assistant
+spec:
+  replicas: 1
+  # Same reason as the Matter server: one volume, one host port.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: home-assistant
+  template:
+    metadata:
+      labels:
+        app: home-assistant
+    spec:
+      # Device discovery (mDNS, SSDP) needs the node's real network, and it
+      # lets HA reach the Matter server at ws://localhost:5580/ws.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: home-assistant
+          # Same version as the backup; update only after the restore works.
+          image: ghcr.io/home-assistant/home-assistant:2026.9.2
+          env:
+            - name: TZ
+              value: Europe/Berlin
+          ports:
+            - name: http
+              containerPort: 8123
+          volumeMounts:
+            - name: config
+              mountPath: /config
+          resources:
+            requests:
+              cpu: 100m
+              memory: 384Mi
+            limits:
+              memory: 1536Mi
+      volumes:
+        - name: config
+          persistentVolumeClaim:
+            claimName: ha-config

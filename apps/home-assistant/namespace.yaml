@@ -1,0 +1,6 @@
+# Groups everything that belongs to Home Assistant (HA itself, the Matter
+# server and their storage) so it can be inspected or removed as one unit.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: home-assistant

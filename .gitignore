@@ -1,0 +1,18 @@
+# Home Assistant / Matter backups and extracted data
+*.tar
+*.tar.gz
+backup/
+
+# Credentials
+.env
+*.env
+kubeconfig
+*.kubeconfig
+
+# Private age key for SOPS (only encrypted secrets belong in the repo)
+*.agekey
+keys.txt
+
+# Editor and OS clutter
+.vscode/
+Thumbs.db

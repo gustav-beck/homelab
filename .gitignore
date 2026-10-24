@@ -13,6 +13,9 @@ kubeconfig
 *.agekey
 keys.txt
 
+# Personal Claude Code settings
+.claude/settings.local.json
+
 # Editor and OS clutter
 .vscode/
 Thumbs.db

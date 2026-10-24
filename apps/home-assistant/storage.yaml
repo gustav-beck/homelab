@@ -1,0 +1,26 @@
+# Persistent storage for Home Assistant and the Matter server.
+# Each claim is backed by a directory on the node's SSD, so the data survives
+# pod restarts. The retain class keeps that directory even if a claim is deleted.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ha-config
+  namespace: home-assistant
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: local-path-retain
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: matter-data
+  namespace: home-assistant
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: local-path-retain
+  resources:
+    requests:
+      storage: 1Gi

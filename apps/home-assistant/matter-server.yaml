@@ -30,6 +30,10 @@ spec:
           args:
             - --storage-path=/data
             - --primary-interface=enp4s0
+            # Keep the fabric created by the HAOS add-on (Home Assistant's
+            # vendor ID 0x134B, fabric ID 2), otherwise a new empty one is created.
+            - --vendorid=4939
+            - --fabricid=2
           env:
             - name: TZ
               value: Europe/Berlin

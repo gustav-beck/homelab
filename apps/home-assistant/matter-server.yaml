@@ -1,0 +1,51 @@
+# matter.js server: talks to Matter/Thread devices and exposes a WebSocket API
+# (port 5580) that Home Assistant's Matter integration connects to.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: matter-server
+  namespace: home-assistant
+spec:
+  replicas: 1
+  # Stop the old pod before starting a new one: the volume can only be
+  # mounted once and the port on the host network can only be bound once.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: matter-server
+  template:
+    metadata:
+      labels:
+        app: matter-server
+    spec:
+      # Matter needs the node's real network (IPv6, mDNS, Thread routes),
+      # not the cluster's internal pod network.
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      containers:
+        - name: matter-server
+          # Same version the HAOS add-on 9.2.0 bundled when the backup was taken.
+          image: ghcr.io/matter-js/matterjs-server:1.4.0
+          args:
+            - --storage-path=/data
+            - --primary-interface=enp4s0
+          env:
+            - name: TZ
+              value: Europe/Berlin
+          ports:
+            - name: websocket
+              containerPort: 5580
+          volumeMounts:
+            - name: data
+              mountPath: /data
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 768Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: matter-data

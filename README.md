@@ -11,10 +11,11 @@ and, later, other self-hosted projects.
 | Home Assistant | `home-assistant` | Smart home hub, host network for device discovery |
 | Matter server (matter.js) | `home-assistant` | Controls Matter/Thread devices via a Google Nest Hub as Thread border router |
 
-## Hardware
+## Setup
 
 - HP Pavilion 11 x360: 4 GB RAM, 128 GB SSD
 - Debian 13, k3s (Traefik disabled)
+- Tailscale on the host for remote access
 
 ## Layout
 

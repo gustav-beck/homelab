@@ -1,0 +1,32 @@
+# Tells Flux where this cluster's configuration lives and keeps the cluster
+# in sync with it.
+---
+# Where to fetch from: this repository's main branch, read over SSH with the
+# deploy key stored in the "flux-system" secret (created by hand, not in Git).
+apiVersion: source.toolkit.fluxcd.io/v1
+kind: GitRepository
+metadata:
+  name: flux-system
+  namespace: flux-system
+spec:
+  interval: 1m0s
+  ref:
+    branch: main
+  secretRef:
+    name: flux-system
+  url: ssh://git@github.com/GustavBeck02/homelab
+---
+# What to apply: everything under clusters/pavilion, including Flux itself.
+# prune removes objects from the cluster once their file is deleted here.
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: flux-system
+  namespace: flux-system
+spec:
+  interval: 10m0s
+  path: ./clusters/pavilion
+  prune: true
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

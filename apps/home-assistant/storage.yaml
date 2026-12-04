@@ -1,11 +1,14 @@
 # Persistent storage for Home Assistant and the Matter server.
 # Each claim is backed by a directory on the node's SSD, so the data survives
-# pod restarts. The retain class keeps that directory even if a claim is deleted.
+# pod restarts. The retain class keeps that directory even if a claim is deleted,
+# and the prune annotation stops Flux from deleting a claim in the first place.
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: ha-config
   namespace: home-assistant
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   accessModes: ["ReadWriteOnce"]
   storageClassName: local-path-retain
@@ -18,6 +21,8 @@ kind: PersistentVolumeClaim
 metadata:
   name: matter-data
   namespace: home-assistant
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
 spec:
   accessModes: ["ReadWriteOnce"]
   storageClassName: local-path-retain

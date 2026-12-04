@@ -1,0 +1,5 @@
+# Every app that runs on the cluster. Applied by Flux after infrastructure/.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - home-assistant

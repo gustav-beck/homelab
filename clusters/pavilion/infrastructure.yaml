@@ -1,0 +1,16 @@
+# Applies infrastructure/ (cluster-wide building blocks such as storage classes).
+apiVersion: kustomize.toolkit.fluxcd.io/v1
+kind: Kustomization
+metadata:
+  name: infrastructure
+  namespace: flux-system
+spec:
+  interval: 10m0s
+  path: ./infrastructure
+  prune: true
+  # Only report ready once everything applied is healthy, so apps can wait for it.
+  wait: true
+  timeout: 5m0s
+  sourceRef:
+    kind: GitRepository
+    name: flux-system

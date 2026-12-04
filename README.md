@@ -16,10 +16,12 @@ and, later, other self-hosted projects.
 - HP Pavilion 11 x360: 4 GB RAM, 128 GB SSD
 - Debian 13, k3s (Traefik disabled)
 - Tailscale on the host for remote access
+- Flux syncs the cluster from this repository
 
 ## Layout
 
 ```
+clusters/pavilion/ Flux entry point: what runs on this cluster
 apps/              one folder per service
 infrastructure/    cluster-wide resources, e.g. storage classes
 ```

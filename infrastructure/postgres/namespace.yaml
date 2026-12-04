@@ -1,0 +1,8 @@
+# Shared PostgreSQL server for apps on this cluster.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: postgres
+  annotations:
+    # Never let Flux delete this namespace: that would delete the database volume.
+    kustomize.toolkit.fluxcd.io/prune: disabled

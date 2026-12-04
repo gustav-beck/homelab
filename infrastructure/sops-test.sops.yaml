@@ -1,0 +1,23 @@
+# Temporary: checks that Flux can decrypt sops secrets. Delete after the test.
+apiVersion: v1
+kind: Secret
+metadata:
+    name: sops-test
+    namespace: default
+stringData:
+    greeting: ENC[AES256_GCM,data:qhSVxcBIKU9ZS9S28dCi,iv:ue+GL5TnGx7UBdZvsxEmQfNqDaSzatmdFQwmxIMxGDc=,tag:lVB8uOriOw44OKwxmxJbnw==,type:str]
+sops:
+    age:
+        - enc: |
+            -----BEGIN AGE ENCRYPTED FILE-----
+            YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IFgyNTUxOSBTU0hDTkN1R0FkSnp1MHdW
+            QkI5Z3RDb1pmK3F1alBUeEQ0M2szdGsxdWpNCnBuN1Q0UjBvQkFZVU95WjhNVTFY
+            NG1QSFZmNXd3NDVpNmVFaTRNU3A3MFEKLS0tIGc4VGluOXRnUXh3dmNROGlYeCtP
+            SkZycVBOcFZGaVdEK3F6cjBZWlFvNWcKGFQNuSqYnKv5GWlf2lupXMJ1RyAQ98cp
+            8rxaf+p4ret/hHy2Yzo57WbIgry0VpVDgYP5o5XQ2ZD+6fehG1+dNQ==
+            -----END AGE ENCRYPTED FILE-----
+          recipient: age10vjze8ek7j8rqayz34mcng343sj9z463tchkughgc0z4kj3hdpzqsgyhxs
+    encrypted_regex: ^(data|stringData)$
+    lastmodified: "2026-12-04T21:40:16Z"
+    mac: ENC[AES256_GCM,data:VDLJ8t+pMUFGcfAwZatkpxHVRyjaNgYKVPCYSnc03rlifhRI05IrTM/ZiCx4wN81+J63PUXd7c/2OdRsvd0YZOTPtXr7ksU/j97lpluOvwaE48hvmsSc2gggCHrI8Ac678yvNc6Qssm2ftc7LKb9h2OAUdb7VlXsLKA1bZY/hrA=,iv:6u2Kq101JtV1LAtyIPsXL8s04ZmagdyC0r4ZnMBkSOI=,tag:fMEBWErZcZrd16/8+5UFpw==,type:str]
+    version: 3.13.3

@@ -1,0 +1,9 @@
+# Tells sops how to encrypt secrets in this repository. Secret files are named
+# *.sops.yaml so it is obvious which files are encrypted.
+creation_rules:
+  - path_regex: \.sops\.yaml$
+    # Encrypt only the secret values; kind and metadata stay readable.
+    encrypted_regex: ^(data|stringData)$
+    # Public age key. The private key is in the password manager, in
+    # %APPDATA%\sops\age\keys.txt on the PC and in the cluster (secret sops-age).
+    age: age10vjze8ek7j8rqayz34mcng343sj9z463tchkughgc0z4kj3hdpzqsgyhxs

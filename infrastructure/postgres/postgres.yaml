@@ -1,0 +1,67 @@
+# A single PostgreSQL server. A StatefulSet (not a Deployment) makes sure two
+# pods never run against the same data directory, not even during an update.
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: postgres
+spec:
+  serviceName: postgres
+  replicas: 1
+  selector:
+    matchLabels:
+      app: postgres
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:18.7
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres
+                  key: password
+            - name: TZ
+              value: Europe/Berlin
+          ports:
+            - name: postgres
+              containerPort: 5432
+          # Only send traffic once the server accepts connections.
+          readinessProbe:
+            exec:
+              command: ["pg_isready", "-U", "postgres"]
+            periodSeconds: 10
+          volumeMounts:
+            # Since PostgreSQL 18 the image keeps its data in a versioned
+            # subdirectory (18/docker) below this path.
+            - name: data
+              mountPath: /var/lib/postgresql
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: postgres-data
+---
+# Stable in-cluster address for apps: postgres.postgres.svc:5432.
+# Not reachable from outside the cluster.
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: postgres
+spec:
+  selector:
+    app: postgres
+  ports:
+    - name: postgres
+      port: 5432
+      targetPort: postgres

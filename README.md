@@ -6,10 +6,11 @@ and, later, other self-hosted projects.
 
 ## What runs here
 
-| App | Namespace | Notes |
+| Service | Namespace | Notes |
 | --- | --- | --- |
 | Home Assistant | `home-assistant` | Smart home hub, host network for device discovery |
 | Matter server (matter.js) | `home-assistant` | Controls Matter/Thread devices via a Google Nest Hub as Thread border router |
+| PostgreSQL | `postgres` | Shared database for apps, only reachable inside the cluster |
 
 ## Setup
 

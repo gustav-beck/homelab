@@ -1,0 +1,16 @@
+# Database files of the PostgreSQL server, on the node's SSD. The retain class
+# keeps the directory even if the claim is deleted, and the prune annotation
+# stops Flux from deleting the claim in the first place.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: postgres
+  annotations:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes: ["ReadWriteOnce"]
+  storageClassName: local-path-retain
+  resources:
+    requests:
+      storage: 2Gi

@@ -1,0 +1,6 @@
+# The receipt-insights project: a nightly job that downloads Lidl Plus
+# receipts and parses them into its database on the shared PostgreSQL server.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: receipt-insights

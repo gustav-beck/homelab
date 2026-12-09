@@ -1,0 +1,49 @@
+# Every night: bring the database schema up to date, download new Lidl Plus
+# receipts and parse them (see ingest/pipeline.sh in receipt-insights).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: pipeline
+  namespace: receipt-insights
+spec:
+  schedule: "0 4 * * *"
+  timeZone: Europe/Berlin
+  # Never run two at once: both would try to renew the same Lidl token.
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      # Retry once on failure (e.g. Lidl briefly unreachable), then wait for the next night.
+      backoffLimit: 1
+      activeDeadlineSeconds: 3600
+      template:
+        spec:
+          restartPolicy: Never
+          imagePullSecrets:
+            - name: registry
+          containers:
+            - name: pipeline
+              # Pinned to the commit the image was built from.
+              image: ghcr.io/gustavbeck02/receipt-insights:sha-373ad9e8737154b1f91bdb3f20235aa443e128cf
+              env:
+                - name: DB_PASSWORD
+                  valueFrom:
+                    secretKeyRef:
+                      name: database
+                      key: password
+                # $(DB_PASSWORD) is filled in by Kubernetes from the variable above.
+                - name: DATABASE_URL
+                  value: postgresql://receipts:$(DB_PASSWORD)@postgres.postgres.svc:5432/receipts
+                # Only used on the very first run; afterwards the token lives in the database.
+                - name: LIDL_REFRESH_TOKEN
+                  valueFrom:
+                    secretKeyRef:
+                      name: lidl
+                      key: refresh-token
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 128Mi
+                limits:
+                  memory: 512Mi

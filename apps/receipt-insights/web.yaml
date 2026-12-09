@@ -1,0 +1,63 @@
+# The web app to look at the receipts. Reachable in the home network and over
+# Tailscale on port 30080 of the node, e.g. http://192.168.86.22:30080.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web
+  namespace: receipt-insights
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: web
+  template:
+    metadata:
+      labels:
+        app: web
+    spec:
+      imagePullSecrets:
+        - name: registry
+      containers:
+        - name: web
+          # Same image as the nightly pipeline, started as the web app instead.
+          image: ghcr.io/gustavbeck02/receipt-insights:sha-7eaf8e5ce2ffa189f912222b800e807bdd5b72c2
+          command: ["uvicorn", "web.app:app", "--host", "0.0.0.0", "--port", "8000"]
+          env:
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: database
+                  key: password
+            - name: DATABASE_URL
+              value: postgresql://receipts:$(DB_PASSWORD)@postgres.postgres.svc:5432/receipts
+          ports:
+            - name: http
+              containerPort: 8000
+          # Only send traffic once the start page loads (which also checks the database).
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            periodSeconds: 30
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+---
+# Opens port 30080 on the node and forwards it to the app.
+apiVersion: v1
+kind: Service
+metadata:
+  name: web
+  namespace: receipt-insights
+spec:
+  type: NodePort
+  selector:
+    app: web
+  ports:
+    - name: http
+      port: 8000
+      targetPort: http
+      nodePort: 30080

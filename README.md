@@ -11,7 +11,7 @@ own projects.
 | Home Assistant | `home-assistant` | Smart home hub, host network for device discovery |
 | Matter server (matter.js) | `home-assistant` | Controls Matter/Thread devices via a Google Nest Hub as Thread border router |
 | PostgreSQL | `postgres` | Shared database for apps, only reachable inside the cluster |
-| receipt-insights | `receipt-insights` | Nightly job that imports Lidl Plus receipts into PostgreSQL |
+| receipt-insights | `receipt-insights` | Nightly job that imports Lidl Plus receipts into PostgreSQL, web app on port 30080 |
 
 ## Setup
 

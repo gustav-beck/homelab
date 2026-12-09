@@ -1,8 +1,8 @@
 # homelab
 
 Kubernetes manifests for my single-node home cluster: k3s on an old
-HP Pavilion x360 laptop, running Home Assistant and a Matter server today
-and, later, other self-hosted projects.
+HP Pavilion x360 laptop, running Home Assistant, a Matter server and my
+own projects.
 
 ## What runs here
 
@@ -11,6 +11,7 @@ and, later, other self-hosted projects.
 | Home Assistant | `home-assistant` | Smart home hub, host network for device discovery |
 | Matter server (matter.js) | `home-assistant` | Controls Matter/Thread devices via a Google Nest Hub as Thread border router |
 | PostgreSQL | `postgres` | Shared database for apps, only reachable inside the cluster |
+| receipt-insights | `receipt-insights` | Nightly job that imports Lidl Plus receipts into PostgreSQL |
 
 ## Setup
 

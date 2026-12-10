@@ -20,7 +20,7 @@ spec:
       containers:
         - name: web
           # Same image as the nightly pipeline, started as the web app instead.
-          image: ghcr.io/gustavbeck02/receipt-insights:sha-ce79fdfdc5e34ed96eeb91985266b6f8520d436d
+          image: ghcr.io/gustavbeck02/receipt-insights:sha-f684eb278242d5dcddaa07216704c0b7b8edcda6
           command: ["uvicorn", "web.app:app", "--host", "0.0.0.0", "--port", "8000"]
           env:
             - name: DB_PASSWORD

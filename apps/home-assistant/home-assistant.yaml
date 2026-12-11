@@ -24,8 +24,8 @@ spec:
       dnsPolicy: ClusterFirstWithHostNet
       containers:
         - name: home-assistant
-          # Same version as the backup; update only after the restore works.
-          image: ghcr.io/home-assistant/home-assistant:2026.9.2
+          # 2026.12.2 replaces orjson (critical vulnerabilities, December 2026).
+          image: ghcr.io/home-assistant/home-assistant:2026.12.2
           env:
             - name: TZ
               value: Europe/Berlin

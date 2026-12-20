@@ -25,7 +25,7 @@ spec:
           containers:
             - name: pipeline
               # Pinned to the commit the image was built from.
-              image: ghcr.io/gustavbeck02/receipt-insights:sha-f684eb278242d5dcddaa07216704c0b7b8edcda6
+              image: ghcr.io/gustav-beck/receipt-insights:sha-86d89792eefd86ef01198f14a5dc16456f7fe87d
               env:
                 - name: DB_PASSWORD
                   valueFrom:

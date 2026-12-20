@@ -14,7 +14,7 @@ spec:
     branch: main
   secretRef:
     name: flux-system
-  url: ssh://git@github.com/GustavBeck02/homelab
+  url: ssh://git@github.com/gustav-beck/homelab
 ---
 # What to apply: everything under clusters/pavilion, including Flux itself.
 # prune removes objects from the cluster once their file is deleted here.
